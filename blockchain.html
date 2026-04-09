@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>瓷创集 - 陶瓷区块链</title>
+  <link rel="icon" type="image/png" href="./assets/logo-site.png" />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #fff;
+      --line: #e5eaf3;
+      --text: #1f2937;
+      --muted: #64748b;
+      --brand: #1d4ed8;
+      --ok: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .title {
+      font-size: 30px;
+      font-weight: 700;
+    }
+    .nav a {
+      text-decoration: none;
+      color: #0f172a;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 13px;
+      margin-left: 8px;
+      background: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi p { margin: 0; color: var(--muted); font-size: 12px; }
+    .kpi h3 { margin: 8px 0 0; font-size: 24px; color: #0b3ca7; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    input, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #fff;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      padding: 8px 6px;
+      vertical-align: top;
+    }
+    .ok { color: var(--ok); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="title">陶瓷区块链</div>
+      <div class="nav">
+        <a href="./index.html">主页</a>
+        <a href="./market.html">好物市集</a>
+        <a href="./cart.html">购物车</a>
+      </div>
+    </div>
+
+    <section class="grid" id="kpi"></section>
+
+    <section class="row">
+      <div class="panel">
+        <h3>上链模拟</h3>
+        <input id="assetName" placeholder="资产名称，例如：青花压手杯版权" />
+        <input id="owner" placeholder="版权所有者，例如：李文悦工作室" />
+        <select id="txType">
+          <option value="确权">确权</option>
+          <option value="授权">授权</option>
+          <option value="转让">转让</option>
+        </select>
+        <button id="submitBtn">提交上链</button>
+      </div>
+
+      <div class="panel">
+        <h3>链上状态</h3>
+        <table>
+          <tr><th>当前区块高度</th><td id="heightCell">1284092</td></tr>
+          <tr><th>节点在线数</th><td id="nodeCell">36</td></tr>
+          <tr><th>TPS</th><td id="tpsCell">84</td></tr>
+          <tr><th>网络状态</th><td class="ok">稳定</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>最新交易</h3>
+      <table>
+        <thead>
+          <tr><th>时间</th><th>交易哈希</th><th>类型</th><th>资产</th><th>发起方</th><th>状态</th></tr>
+        </thead>
+        <tbody id="txBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    const kpiData = [
+      ["链上资产总量", "12,908"],
+      ["今日新增交易", "326"],
+      ["活跃版权主体", "2,421"],
+      ["平均确认时间", "1.2s"]
+    ];
+    const txList = [
+      { time: "21:38:01", hash: "0x8ad3...51ff", type: "确权", asset: "雲山·茶杯版权", owner: "张国君", status: "成功" },
+      { time: "21:37:42", hash: "0x9f70...6aa1", type: "授权", asset: "金蛇纳福图案", owner: "刘伟", status: "成功" },
+      { time: "21:36:59", hash: "0xb733...10ef", type: "转让", asset: "粉彩人物赏盘IP", owner: "艺术瓷厂", status: "成功" }
+    ];
+
+    const kpi = document.getElementById("kpi");
+    const txBody = document.getElementById("txBody");
+    const heightCell = document.getElementById("heightCell");
+    const nodeCell = document.getElementById("nodeCell");
+    const tpsCell = document.getElementById("tpsCell");
+
+    function renderKpi() {
+      kpi.innerHTML = kpiData.map(([name, value]) => `<div class="kpi"><p>${name}</p><h3>${value}</h3></div>`).join("");
+    }
+
+    function renderTx() {
+      txBody.innerHTML = txList.map(tx => `
+        <tr>
+          <td>${tx.time}</td>
+          <td>${tx.hash}</td>
+          <td>${tx.type}</td>
+          <td>${tx.asset}</td>
+          <td>${tx.owner}</td>
+          <td class="ok">${tx.status}</td>
+        </tr>
+      `).join("");
+    }
+
+    function randomHash() {
+      return "0x" + Math.random().toString(16).slice(2, 6) + "..." + Math.random().toString(16).slice(2, 6);
+    }
+
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      const asset = document.getElementById("assetName").value.trim();
+      const owner = document.getElementById("owner").value.trim();
+      const type = document.getElementById("txType").value;
+      if (!asset || !owner) return alert("请填写资产名称和版权所有者");
+
+      const now = new Date();
+      txList.unshift({
+        time: now.toTimeString().slice(0, 8),
+        hash: randomHash(),
+        type,
+        asset,
+        owner,
+        status: "成功"
+      });
+      txList.splice(8);
+      heightCell.textContent = String(Number(heightCell.textContent) + 1);
+      tpsCell.textContent = String(70 + Math.floor(Math.random() * 30));
+      nodeCell.textContent = String(34 + Math.floor(Math.random() * 6));
+      renderTx();
+      document.getElementById("assetName").value = "";
+      document.getElementById("owner").value = "";
+    });
+
+    renderKpi();
+    renderTx();
+  </script>
+</body>
+</html>

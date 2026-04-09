@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>瓷创集 - 联系合作</title>
+  <link rel="icon" type="image/png" href="./assets/logo-site.png" />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #fff;
+      --line: #e2e8f0;
+      --text: #1f2937;
+      --muted: #64748b;
+      --brand: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 30px;
+    }
+    .desc {
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 14px;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 9px 12px;
+      cursor: pointer;
+      text-decoration: none;
+      color: #111827;
+      font-size: 14px;
+    }
+    .btn.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+    .contact {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed #cbd5e1;
+      color: #334155;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="panel">
+      <h1>联系合作</h1>
+      <p class="desc">欢迎品牌方、设计师、院校与渠道伙伴与我们合作，共建文化陶瓷数字生态。</p>
+
+      <div class="grid">
+        <input id="name" placeholder="姓名 / 公司名" />
+        <input id="phone" placeholder="联系电话" />
+        <input id="email" placeholder="联系邮箱" />
+        <select id="type">
+          <option>版权合作</option>
+          <option>渠道合作</option>
+          <option>IP共创</option>
+          <option>定制采购</option>
+        </select>
+      </div>
+      <textarea id="content" placeholder="请描述合作需求，例如合作类型、预算区间、时间周期等"></textarea>
+
+      <div class="actions">
+        <a class="btn" href="./profile.html">返回个人中心</a>
+        <button class="btn primary" id="submitBtn">提交合作意向</button>
+      </div>
+
+      <div class="contact">
+        商务电话：123-4567-8901<br />
+        商务邮箱：jdzmtb@163.com<br />
+        地址：江西省景德镇市珠山区莲花塘胜利路1号
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.getElementById("submitBtn").addEventListener("click", () => {
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const content = document.getElementById("content").value.trim();
+      if (!name || !phone || !content) {
+        alert("请至少填写姓名、电话和合作需求。");
+        return;
+      }
+      alert("提交成功！我们的商务同事会尽快与你联系。");
+    });
+  </script>
+</body>
+</html>

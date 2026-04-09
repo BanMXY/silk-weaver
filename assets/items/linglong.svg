@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#cffafe"/>
+  <ellipse cx="400" cy="475" rx="190" ry="30" fill="#64748b" opacity="0.25"/>
+  <path d="M260 265h280v120a140 140 0 0 1-280 0z" fill="#ffffff" stroke="#0c4a6e" stroke-width="9"/>
+  <path d="M260 265c0-30 65-54 140-54s140 24 140 54" fill="#e0f2fe" stroke="#0c4a6e" stroke-width="9"/>
+  <circle cx="335" cy="315" r="10" fill="#0ea5e9"/>
+  <circle cx="400" cy="335" r="10" fill="#0284c7"/>
+  <circle cx="465" cy="315" r="10" fill="#0369a1"/>
+  <text x="400" y="560" text-anchor="middle" font-size="31" fill="#082f49" font-family="Microsoft YaHei, Arial">R±²Ñ i–aw</text>
+</svg>

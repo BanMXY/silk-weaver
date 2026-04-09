@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f3e8ff"/>
+  <ellipse cx="400" cy="470" rx="180" ry="30" fill="#64748b" opacity="0.2"/>
+  <path d="M290 200h220v220a110 110 0 0 1-220 0z" fill="#fff" stroke="#6b21a8" stroke-width="9"/>
+  <path d="M290 220c0-34 50-62 110-62s110 28 110 62-50 62-110 62-110-28-110-62z" fill="#f5f3ff" stroke="#6b21a8" stroke-width="9"/>
+  <path d="M325 290h150v40H325z" fill="#8b5cf6"/>
+  <text x="400" y="560" text-anchor="middle" font-size="34" fill="#3b0764" font-family="Microsoft YaHei, Arial">ÌÎžlo</text>
+</svg>

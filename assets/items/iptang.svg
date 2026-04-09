@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#c7d2fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g1)"/>
+  <ellipse cx="400" cy="470" rx="190" ry="36" fill="#94a3b8" opacity="0.25"/>
+  <path d="M300 210h200v180a100 100 0 0 1-200 0z" fill="#f8fafc" stroke="#64748b" stroke-width="8"/>
+  <path d="M300 220c0-30 45-54 100-54s100 24 100 54-45 54-100 54-100-24-100-54z" fill="#e2e8f0" stroke="#64748b" stroke-width="8"/>
+  <text x="400" y="560" text-anchor="middle" font-size="34" fill="#1e293b" font-family="Microsoft YaHei, Arial">'Û·N‡¦</text>
+</svg>
